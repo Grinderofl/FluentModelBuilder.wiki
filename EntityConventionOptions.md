@@ -2,7 +2,7 @@
 
 Entities are a central part of any Model. As they are added via a convention, it's easiest accessed via an extension method ```FluentModelBuilderOptions.Entities(...)```
 
-#### ```Entities(entities => ...``` methods
+#### ```EntityConventionOptions``` methods
 
 | Method | Description |
 | ------ | ---------------------- |
