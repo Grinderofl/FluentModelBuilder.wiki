@@ -1,15 +1,54 @@
-## FluentModelBuilder
+## Entities
 
-The basics of FluentModelBuilder are meant to be as simple as possible - everything is configurable and replaceable, while providing fluent interface with extension methods. The general principle of light library design is a centerpoint: no component should be loaded unless specified.
+Entities are a central part of any Model. As they are added via a convention, it's easiest accessed via an extension method ```FluentModelBuilderOptions.Entities(...)```
 
-
-Leaving the fluent syntax aside for a moment, the raw method for building the model is follows:
+### Adding single entities
+__Through ```Entities(...)```__
 
 ```c#
-var options = new FluentModelBuilderOptions();
-options.DiscoverEntities(...); // Start fluent syntax
-var builder = new FluentModelBuilder(options);
-var model = builder.Build();
+fmbo.Entities(entities => {
+  entities
+    .Add<MyEntity>()
+    .Add<MyOtherEntity>();
+});
 ```
 
-The extension method ```DbContextOptionsBuilder.BuildModel(Action<FluentModelBuilderOptions> optionsAction);``` is provided as shorthand.
+__Directly__
+```c#
+fmbo
+  .AddEntity<MyEntity>()
+  .AddEntity<MyOtherEntity>();
+```
+
+
+### Adding and configuring entities
+
+__Through ```Entities(...)```__
+
+```c#
+fmbo.Entities(entities => {
+  entities
+    .Add<MyEntity>(entity => entity.Ignore(property => property.NotMappedProperty))
+    .Add<MyOtherEntity>(entity => entity.Ignore(property => property.AnotherNotMapperProperty));
+});
+```
+
+__Directly__
+```c#
+fmbo
+  .AddEntity<MyEntity>(entity => entity.Ignore(property => property.NotMappedProperty))
+  .AddEntity<MyOtherEntity>(entity => entity.Ignore(property => property.AnotherNotMapperProperty));
+```
+
+### Discoverying entities
+FluentModelBuilder offers a way to automatically discover entities via given conventions:
+
+```c#
+fmbo
+  .Discover(discover => // Automatically adds entities to model that:
+    discover
+      .FromAssemblyContaining<MyEntity>() // Are contained in Assembly that contains MyEntity
+      .WithBaseType<EntityBase>() // Are non-abstract types that inherit from EntityBase
+      .When(type => type.Namespace.EndsWith(".Domain")))); // Are only in Domain namespace
+);
+```
