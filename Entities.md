@@ -2,7 +2,18 @@
 
 Entities are a central part of any Model. As they are added via a convention, it's easiest accessed via an extension method ```FluentModelBuilderOptions.Entities(...)```
 
-### Adding single entities
+#### ```Entities(entities => ...``` methods
+
+| Method | Description |
+| ------ | ---------------------- |
+| ```Add<T>()``` | Adds single entity of type T to model |
+| ```Add<T>(Action<EntityTypeBuilder<T>> builderAction = null)``` | Adds single entity of type T to model and configures it |
+| ```Discover(Action<EntityDiscoveryConventionOptions> optionsAction = null)``` | Discovers entities from specified assemblies |
+
+
+#### Usage
+
+##### Adding single entities
 __Through ```Entities(...)```__
 
 ```c#
@@ -21,10 +32,9 @@ fmbo
 ```
 
 
-### Adding and configuring entities
+##### Adding and configuring entities
 
 __Through ```Entities(...)```__
-
 ```c#
 fmbo.Entities(entities => {
   entities
@@ -40,9 +50,7 @@ fmbo
   .AddEntity<MyOtherEntity>(entity => entity.Ignore(property => property.AnotherNotMapperProperty));
 ```
 
-### Discoverying entities
-FluentModelBuilder offers a way to automatically discover entities via given conventions:
-
+##### Discoverying entities
 ```c#
 fmbo
   .Discover(discover => // Automatically adds entities to model that:
