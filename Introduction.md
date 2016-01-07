@@ -1,5 +1,3 @@
-## Introduction
-
 **FluentModelBuilder** provides an entry point for Entity Framework 7 Model customization programmatically, instead of using `DbSet` or `OnModelCreating` override. This gives the DbContext customization a more modular and automatic approach.
 
 ### Goals
