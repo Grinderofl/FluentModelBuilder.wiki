@@ -2,9 +2,9 @@ Scope defines when the configuration should be applied by FluentModelBuilder.
 
 In order to understand scope, one must first understand how Entity Framework builds the model internally.
 
-There are three stages to this process: First, Entity Framework applies ModelInitializedConventions, then it uses injected `IDbSetFinder` in `ModelSource` to pick up entities described through `DbSet` property types, and finally applying ModelBuiltConventions. This means that anything in `OnModelCreating` of the `DbContext` will overwrite FluentModelBuilder configurations applied through ModelInitializedConventions, but anything applied through ModelBuiltConventions will overwrite `OnModelCreating`.
+There are two stages to this process: First, EFCore applies injected `IDbSetFinder` in `ModelSource` to pick up entities described via `DbSet` property types, and then uses injected `IModelCustomizer` to apply `OnModelCreating` function. 
 
-There are two scopes therefore identified - PreModelCreating and PostModelCreating. Those are run before and after `OnModelCreating`, respectively.
+FluentModelBuilder replaces this with its own `AutoModelCustomizer`, which defines two scopes: `PreModelCreating` and `PostModelCreating`. Those are run before and after `OnModelCreating`, respectively.
 
 The default scope is `PreModelCreating`, which means FluentModelBuilder will respect `OnModelCreating` overrides.
 
