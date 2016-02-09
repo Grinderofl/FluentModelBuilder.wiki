@@ -2,11 +2,13 @@ Sometimes one can use multiple context types in one application. FluentModelBuil
 
 To specify the context selector, there are two methods:
 #### Method 1 - Generics
+Specify the DbContext type with `Context<TContext>()` method
 ```c#
 From.AssemblyOf<T>().Context<MyDbContext>();
 ```
 
 #### Method 2 - Lambda expression
+Specify the selector via a `Func<DbContext,bool>` 
 ```c#
 From.AssemblyOf<T>().Context(dbContext => typeof(MyDbContext).IsAssignableFrom(dbContext.GetType()));
 ```
