@@ -1,10 +1,10 @@
-**FluentModelBuilder** provides an entry point for Entity Framework 7 Model customization programmatically, instead of using `DbSet` or `OnModelCreating` override. This gives the DbContext customization a more modular and automatic approach.
+**FluentModelBuilder** provides an entry point for Entity Framework Core Model customization programmatically, instead of using `DbSet` or `OnModelCreating` override. This gives the DbContext customization a more modular and automatic approach.
 
 ### Goals
 
-[Entity Framework 7](https://github.com/aspnet/EntityFramework) is a ground-up rework of Microsoft's ORM platform. Unfortunately, it also means all of the features previous EF's had will need to be re-implemented. That's a lot of work, understandably so, but sadly a whole lot of features are still missing. One of the biggest offenders is the ability to customize your backing model from anywhere else than your subclassed DbContext, where in EF6 and earlier, there were several means of doing this, currently there is only one officially supported way - building your model yourself, but it has the pitfall of not being considerate with the DbContext's `DbSet` properties.
+[Entity Framework Core](https://github.com/aspnet/EntityFramework) is a ground-up rework of Microsoft's ORM platform. Unfortunately, it also means all of the features previous EF's had will need to be re-implemented. That's a lot of work, understandably so, but sadly a whole lot of features are still missing. One of the biggest offenders is the ability to customize your backing model from anywhere else than your subclassed DbContext, where in EF6 and earlier, there were several means of doing this, currently there are two officially supported way - building your model yourself, which has the pitfall of not being considerate with the DbContext's `DbSet` properties - but is well documented - or implementing your own IModelCustomizer and replacing it in the service collection.
 
-Cue **FluentModelBuilder**: It adds a model convention which updates the `InternalModelBuilder` used by `ModelBuilder` in `OnModelCreating` method. FluentModelBuilder runs prior to all other configuration, so anything that is in `OnModelCreating` of a DbContext overrides convention-based configuration.
+Cue **FluentModelBuilder**: It has its own ModelCustomizer which uses configuration with Fluent NHibernate-esque syntax `AutoModelBuilder`. 
 
 # Examples
 
@@ -95,7 +95,7 @@ public class Startup
 	public void Configure(IServiceCollection services)
 	{
    	services.AddEntityFramework()
-			.AddDbContext<DbCotnext>(x => x.UseInMemoryDatabase())
+			.AddDbContext<DbContext>(x => x.UseInMemoryDatabase())
 			.AddInMemory();
         services.ConfigureEntityFramework(mappings =>
         	mappings.Add(From.AssemblyOf<Startup>(new EntityConfiguration()))
