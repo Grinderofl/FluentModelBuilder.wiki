@@ -13,3 +13,4 @@ From.AssemblyOf<T>().Scope.PostModelCreating();
 
 ### Does FluentModelBuilder support Migrations?
 Migrations are fully supported, as long as there's no non-standard deviations from application initialisation.
+
