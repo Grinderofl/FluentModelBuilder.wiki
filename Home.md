@@ -6,3 +6,4 @@ Welcome to the FluentModelBuilder wiki!
 * [API](https://github.com/Grinderofl/FluentModelBuilder/wiki/2.-API) - API/Syntax
 * [Base types](https://github.com/Grinderofl/FluentModelBuilder/wiki/3.-Base-types) - Including and excluding types
 * [Configuration](https://github.com/Grinderofl/FluentModelBuilder/wiki/4.-Configuration) - How to pick up entities by convention
+* [Anonymous DBContext](https://github.com/Grinderofl/FluentModelBuilder/wiki/5.-Anonymous-DbContext) - Skip the implementation
